@@ -1,17 +1,153 @@
 @import "tailwindcss";
 
-html { scroll-behavior: smooth; }
+/* ============================================================
+   Jetons de design — source unique de vérité.
+   Aucune couleur en dur dans les composants : tout passe par ici.
+   ============================================================ */
+@theme {
+  /* Couleurs — thème sombre « technique » */
+  --color-brand: #ee0000; /* aplats : boutons, logo, pastilles */
+  --color-brand-hover: #cc0000;
+  /* Rouge éclairci pour le TEXTE sur fond sombre : #ee0000 sur #0d0d0d
+     ne donne que 4,29:1, sous le seuil AA. Celui-ci monte à 5,4:1. */
+  --color-brand-text: #ff3a2d;
+  --color-ink: #f4f4f4; /* texte principal */
+  --color-body: #a6a6a6;
+  --color-muted: #8a8a8a;
+  --color-surface: #0d0d0d; /* fond de page */
+  --color-surface-alt: #131313; /* sections alternées */
+  --color-panel: #161616; /* surfaces surélevées : cartes, footer */
+  --color-hairline: rgb(255 255 255 / 0.1);
+  --color-hairline-dark: rgb(255 255 255 / 0.1);
+
+  /* Mono système pour les détails techniques — aucun téléchargement */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+
+  /* Typographie — Inter auto-hébergé via l'API fonts d'Astro (--font-inter) */
+  --font-sans: var(--font-inter, "Inter", ui-sans-serif, system-ui, sans-serif);
+
+  /* Échelle éditoriale — l'effet vient de l'écart entre display et courant */
+  --text-display: clamp(2.75rem, 7.5vw, 5.75rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  --text-h2: clamp(2rem, 4vw, 3.25rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 700;
+
+  /* Rythme vertical */
+  --spacing-section: 7.5rem;
+
+  /* Mouvement — remplace l'ease-out par défaut de Tailwind */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Jetons de mouvement utilisés dans les <style> des composants */
+:root {
+  --dur-fast: 150ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+  interpolate-size: allow-keywords; /* animation des <details> de la FAQ */
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background-color: #ffffff;
-  color: #151515;
-  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #f5f5f5; }
-::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--color-surface-alt); }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 2px; }
 
-::selection { background: rgba(238,0,0,0.12); }
+::selection { background: rgb(238 0 0 / 0.35); }
+
+/* Focus clavier — anneau visible sur tous les interactifs */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   Composants partagés
+   ============================================================ */
+@layer components {
+  /* Étiquette de section : carré rouge + capitales espacées */
+  .kicker {
+    @apply inline-flex items-center gap-2.5 text-xs uppercase tracking-widest font-semibold text-brand-text;
+  }
+  .kicker::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--color-brand);
+    flex-shrink: 0;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold px-7 py-3.5 rounded;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+  /* S'utilisent composées dans le markup : class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-brand text-white;
+  }
+  .btn-primary:hover { background-color: var(--color-brand-hover); transform: translateY(-1px); }
+  .btn-primary .btn-arrow { transition: transform var(--dur) var(--ease-out); }
+  .btn-primary:hover .btn-arrow { transform: translateX(3px); }
+  .btn-ghost {
+    @apply border-2 border-ink text-ink;
+  }
+  .btn-ghost:hover { background-color: var(--color-ink); color: var(--color-surface); }
+}
+
+/* ============================================================
+   Révélation au scroll — CSS d'abord.
+   Sans JavaScript, la classe `js` n'est jamais posée sur <html>
+   et tout le contenu reste visible. Le JS n'ajoute que `.in`.
+   ============================================================ */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   Mouvement réduit — neutralise tout, y compris les révélations
+   et les tracés SVG (état final immédiat).
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

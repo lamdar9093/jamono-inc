@@ -1,0 +1,30 @@
+---
+import type { Translations } from "../i18n/fr";
+import Navbar from "./Navbar.astro";
+import Hero from "./Hero.astro";
+import Sovereignty from "./Sovereignty.astro";
+import Services from "./Services.astro";
+import Approach from "./Approach.astro";
+import Faq from "./Faq.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import ScrollReveal from "./ScrollReveal.astro";
+
+interface Props {
+  t: Translations;
+  lang: string;
+}
+const { t, lang } = Astro.props;
+---
+
+<Navbar t={t} lang={lang} />
+<main>
+  <Hero t={t} />
+  <Sovereignty t={t} />
+  <Services t={t} />
+  <Approach t={t} />
+  <Faq t={t} />
+  <Contact t={t} />
+</main>
+<Footer t={t} lang={lang} />
+<ScrollReveal />

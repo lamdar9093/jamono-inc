@@ -4,39 +4,106 @@ interface Props { t: Translations; lang: string; }
 const { t, lang } = Astro.props;
 const otherLang = lang === "fr" ? "en" : "fr";
 const otherLangUrl = lang === "fr" ? "/en" : "/";
+const home = lang === "fr" ? "/" : "/en";
+
+const links = [
+  { href: "#services", label: t.nav.services },
+  { href: "#approach", label: t.nav.approach },
+  { href: "#faq", label: t.nav.faq },
+];
 ---
 
-<header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-black/8 transition-all duration-300">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<!-- Sentinelle : quand elle sort du viewport, la nav se condense.
+     Observée par IntersectionObserver — aucun écouteur scroll. -->
+<div id="nav-sentinel" aria-hidden="true" class="absolute top-0 left-0 h-10 w-px pointer-events-none"></div>
+
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50">
+  <div class="nav-inner mx-auto max-w-7xl px-6 flex items-center justify-between">
     <!-- Logo -->
-    <a href={lang === "fr" ? "/" : "/en"} class="flex items-center gap-2.5 group">
-      <div class="w-8 h-8 bg-[#EE0000] flex items-center justify-center rounded">
-        <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+    <a href={home} class="flex items-center gap-2.5">
+      <div class="w-8 h-8 bg-brand flex items-center justify-center rounded">
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <rect x="1" y="1" width="5" height="5" rx="1" fill="white"/>
           <rect x="8" y="1" width="5" height="5" rx="1" fill="white"/>
           <rect x="1" y="8" width="5" height="5" rx="1" fill="white"/>
           <rect x="8" y="8" width="5" height="5" rx="1" fill="white" opacity="0.5"/>
         </svg>
       </div>
-      <span class="font-bold text-[#151515] text-[16px] tracking-tight">Jamono<span class="font-light"> Inc.</span></span>
+      <span class="font-bold text-ink text-[16px] tracking-tight">Jamono<span class="font-light"> Inc.</span></span>
     </a>
 
-    <!-- Nav -->
+    <!-- Liens -->
     <nav class="hidden md:flex items-center gap-8">
-      <a href="#products" class="text-sm text-[#444] hover:text-[#EE0000] transition-colors duration-200 font-medium">{t.nav.products}</a>
-      <a href="#services" class="text-sm text-[#444] hover:text-[#EE0000] transition-colors duration-200 font-medium">{t.nav.services}</a>
-      <a href="#about" class="text-sm text-[#444] hover:text-[#EE0000] transition-colors duration-200 font-medium">{t.nav.about}</a>
+      {links.map((link) => (
+        <a href={link.href} class="nav-link text-sm text-ink/70 hover:text-ink font-medium">{link.label}</a>
+      ))}
     </nav>
 
-    <!-- Right -->
-    <div class="flex items-center gap-4">
-      <a href={otherLangUrl} class="text-xs font-semibold text-[#666] hover:text-[#EE0000] transition-colors duration-200 uppercase tracking-wider">{otherLang}</a>
+    <!-- Droite -->
+    <div class="flex items-center gap-5">
       <a
-        href="#contact"
-        class="hidden md:inline-flex items-center bg-[#EE0000] text-white text-sm font-semibold px-5 py-2 hover:bg-[#CC0000] transition-colors duration-200 rounded"
-      >
-        {t.nav.cta}
-      </a>
+        href={otherLangUrl}
+        class="nav-link text-xs font-semibold text-muted hover:text-ink uppercase tracking-wider"
+        aria-label={otherLang === "en" ? "Switch to English" : "Passer en français"}
+      >{otherLang}</a>
+      <a href="#contact" class="btn btn-primary hidden md:inline-flex !px-5 !py-2">{t.nav.cta}</a>
     </div>
   </div>
 </header>
+
+<style>
+  #navbar {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      backdrop-filter var(--dur) var(--ease-out);
+  }
+  .nav-inner {
+    height: 5rem;
+    transition: height var(--dur) var(--ease-out);
+  }
+  #navbar.scrolled {
+    background: rgb(13 13 13 / 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--color-hairline);
+  }
+  #navbar.scrolled .nav-inner {
+    height: 3.75rem;
+  }
+
+  /* Soulignement : entre par la gauche, sort par la droite */
+  .nav-link {
+    position: relative;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+</style>
+
+<script>
+  const nav = document.getElementById("navbar");
+  const sentinel = document.getElementById("nav-sentinel");
+  if (nav && sentinel) {
+    new IntersectionObserver(
+      ([entry]) => nav.classList.toggle("scrolled", !entry.isIntersecting),
+    ).observe(sentinel);
+  }
+</script>

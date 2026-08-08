@@ -3,15 +3,22 @@ import type { Translations } from "../i18n/fr";
 interface Props { t: Translations; lang: string; }
 const { t, lang } = Astro.props;
 const year = new Date().getFullYear();
+
+const links = [
+  { href: "#services", label: t.nav.services },
+  { href: "#approach", label: t.nav.approach },
+  { href: "#faq", label: t.nav.faq },
+  { href: "#contact", label: t.nav.contact },
+];
 ---
 
-<footer class="bg-[#151515] py-16 px-6">
-  <div class="max-w-7xl mx-auto">
-    <!-- Top row -->
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/8">
+<footer class="bg-panel border-t border-hairline py-16 px-6">
+  <div class="mx-auto max-w-7xl">
+    <!-- Rangée haute -->
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-hairline-dark">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 bg-[#EE0000] flex items-center justify-center rounded">
-          <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
+        <div class="w-8 h-8 bg-brand flex items-center justify-center rounded">
+          <svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <rect x="1" y="1" width="5" height="5" rx="1" fill="white"/>
             <rect x="8" y="1" width="5" height="5" rx="1" fill="white"/>
             <rect x="1" y="8" width="5" height="5" rx="1" fill="white"/>
@@ -24,25 +31,33 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <nav class="flex flex-wrap gap-8">
-        <a href="#products" class="text-sm text-white/50 hover:text-white transition-colors duration-200">{t.nav.products}</a>
-        <a href="#services" class="text-sm text-white/50 hover:text-white transition-colors duration-200">{t.nav.services}</a>
-        <a href="#about" class="text-sm text-white/50 hover:text-white transition-colors duration-200">{t.nav.about}</a>
-        <a href="#contact" class="text-sm text-white/50 hover:text-white transition-colors duration-200">{t.nav.contact}</a>
-        <a href={lang === "fr" ? "/en" : "/"} class="text-sm text-white/50 hover:text-[#EE0000] transition-colors duration-200 uppercase">{lang === "fr" ? "EN" : "FR"}</a>
+      <nav class="flex flex-wrap gap-x-8 gap-y-3">
+        {links.map((link) => (
+          <a href={link.href} class="text-sm text-white/50 hover:text-white transition-colors duration-200">{link.label}</a>
+        ))}
+        <a
+          href={lang === "fr" ? "/en" : "/"}
+          class="text-sm text-white/50 hover:text-brand-text transition-colors duration-200 uppercase"
+        >{lang === "fr" ? "EN" : "FR"}</a>
       </nav>
     </div>
 
-    <!-- Products row -->
-    <div class="flex flex-wrap gap-6 py-8 border-b border-white/8">
-      <a href="https://gobering.com" target="_blank" rel="noopener" class="text-sm text-white/40 hover:text-[#EE0000] transition-colors duration-200">Gobering</a>
-      <span class="text-sm text-white/20">Golamda</span>
-      <span class="text-sm text-white/20">LexBook</span>
+    <!-- Valeurs -->
+    <div class="py-8 border-b border-hairline-dark">
+      <ul class="flex flex-wrap gap-x-8 gap-y-2">
+        {t.footer.values.map((value) => (
+          <li class="flex items-center gap-2 text-sm text-white/40">
+            <span class="w-1.5 h-1.5 bg-brand shrink-0" aria-hidden="true"></span>
+            {value}
+          </li>
+        ))}
+      </ul>
     </div>
 
-    <!-- Bottom -->
-    <div class="pt-8">
+    <!-- Bas de page -->
+    <div class="pt-8 flex flex-col sm:flex-row justify-between gap-3">
       <p class="text-xs text-white/30">© {year} Jamono Inc. — {t.footer.rights}</p>
+      <a href={`mailto:${t.contact.email}`} class="text-xs text-white/30 hover:text-white/60 transition-colors duration-200">{t.contact.email}</a>
     </div>
   </div>
 </footer>
