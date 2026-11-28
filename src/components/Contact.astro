@@ -2,61 +2,43 @@
 import type { Translations } from "../i18n/fr";
 interface Props { t: Translations; }
 const { t } = Astro.props;
-
-const icons: Record<string, string> = {
-  home: `<path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6h-4v6H5a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-  lang: `<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5s1.2-6.2 3.5-8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
-  open: `<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M17 13.5v7M13.5 17h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`,
-  hand: `<path d="M7 11V6.5a1.5 1.5 0 013 0V11m0-3.5V5a1.5 1.5 0 013 0v6m0-4a1.5 1.5 0 013 0v6.5m0-3a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.2a6 6 0 01-4.7-2.3L4.6 15a1.6 1.6 0 012.4-2l1 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-};
+const c = t.contact;
+const mailHref = `mailto:${c.email}?subject=${encodeURIComponent(c.subject)}`;
 ---
 
-<section id="contact" class="bg-surface border-t border-hairline py-section px-6">
+<section id="contact" class="bg-surface-alt border-t border-hairline py-section px-6">
   <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
     <div class="reveal">
-      <p class="kicker">{t.contact.kicker}</p>
-      <h2 class="text-h2 text-ink mt-5 mb-5">{t.contact.title}</h2>
-      <p class="text-body text-[15px] leading-relaxed mb-9 max-w-xl">{t.contact.subtitle}</p>
+      <h2 class="font-display text-h2 text-ink mb-6">{c.title}</h2>
+      <p class="text-body text-[17px] leading-relaxed mb-10 max-w-xl">{c.subtitle}</p>
       <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <a href={`mailto:${t.contact.email}`} class="btn btn-primary">
-          {t.contact.cta}
+        <a href={mailHref} class="btn btn-primary">
+          {c.cta}
           <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href={`mailto:${t.contact.email}`} class="contact-mail text-sm font-semibold text-ink">
-          {t.contact.email}
-        </a>
+        <a href={mailHref} class="link text-[15px] font-semibold text-ink">{c.email}</a>
       </div>
     </div>
 
-    <div class="reveal grid grid-cols-2 gap-4" style="--i:1">
-      {t.contact.cards.map(({ icon, label }) => (
-        <div class="contact-card p-6 border border-hairline rounded flex flex-col gap-4 bg-panel">
-          <span class="text-brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" set:html={icons[icon]} />
-          </span>
-          <span class="text-sm font-semibold text-ink leading-snug">{label}</span>
-        </div>
-      ))}
-    </div>
+    <!-- Exemple de premier courriel : montre qu'il n'en faut pas plus -->
+    <figure class="reveal" style="--i:1">
+      <figcaption class="text-sm text-muted mb-3">{c.example_label}</figcaption>
+      <div class="rounded-lg border border-hairline bg-panel shadow-[0_18px_40px_-24px_rgb(40_30_20/0.35)]">
+        <dl class="px-6 py-4 border-b border-hairline text-sm flex flex-col gap-1.5">
+          <div class="flex gap-3">
+            <dt class="w-14 shrink-0 text-muted">{c.example_to}</dt>
+            <dd class="text-ink">{c.email}</dd>
+          </div>
+          <div class="flex gap-3">
+            <dt class="w-14 shrink-0 text-muted">{c.example_subject_label}</dt>
+            <dd class="text-ink">{c.subject}</dd>
+          </div>
+        </dl>
+        <p class="px-6 py-6 font-display text-[19px] leading-relaxed text-ink">{c.example}</p>
+      </div>
+      <p class="mt-4 text-sm text-muted">{c.example_after}</p>
+    </figure>
   </div>
 </section>
-
-<style>
-  .contact-card {
-    transition: border-color var(--dur) var(--ease-out);
-  }
-  .contact-card:hover {
-    border-color: rgb(238 0 0 / 0.3);
-  }
-  .contact-mail {
-    text-decoration: underline;
-    text-decoration-color: rgb(238 0 0 / 0.35);
-    text-underline-offset: 4px;
-    transition: text-decoration-color var(--dur) var(--ease-out);
-  }
-  .contact-mail:hover {
-    text-decoration-color: var(--color-brand);
-  }
-</style>

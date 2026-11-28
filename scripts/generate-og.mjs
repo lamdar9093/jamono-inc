@@ -5,42 +5,31 @@ import sharp from "sharp";
 
 const ogSvg = `
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="halo" cx="72%" cy="30%" r="55%">
-      <stop offset="0%" stop-color="#EE0000" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#EE0000" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <rect width="1200" height="630" fill="#0D0D0D"/>
-
-  <!-- Grille technique -->
-  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
-    ${Array.from({ length: 20 }, (_, i) => `<line x1="${(i + 1) * 60}" y1="0" x2="${(i + 1) * 60}" y2="630"/>`).join("")}
-    ${Array.from({ length: 10 }, (_, i) => `<line x1="0" y1="${(i + 1) * 60}" x2="1200" y2="${(i + 1) * 60}"/>`).join("")}
-  </g>
-  <rect width="1200" height="630" fill="url(#halo)"/>
+  <rect width="1200" height="630" fill="#F5F1EA"/>
 
   <!-- Marque -->
-  <rect x="80" y="72" width="64" height="64" rx="8" fill="#EE0000"/>
+  <rect x="80" y="72" width="56" height="56" rx="7" fill="#EE0000"/>
   <g fill="#ffffff">
-    <rect x="89" y="81" width="20" height="20" rx="4"/>
-    <rect x="115" y="81" width="20" height="20" rx="4"/>
-    <rect x="89" y="107" width="20" height="20" rx="4"/>
-    <rect x="115" y="107" width="20" height="20" rx="4" opacity="0.5"/>
+    <rect x="88" y="80" width="17" height="17" rx="3.5"/>
+    <rect x="111" y="80" width="17" height="17" rx="3.5"/>
+    <rect x="88" y="103" width="17" height="17" rx="3.5"/>
+    <rect x="111" y="103" width="17" height="17" rx="3.5" opacity="0.5"/>
   </g>
-  <text x="164" y="115" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="bold" fill="#F4F4F4">Jamono <tspan font-weight="normal">Inc.</tspan></text>
+  <text x="154" y="111" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#1A1814">Jamono</text>
 
-  <!-- Accroche : constat en gris, réponse en blanc -->
-  <text x="80" y="322" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="bold" letter-spacing="-1.5" fill="#6E6E6E">Tout le monde parle d'IA.</text>
-  <text x="80" y="404" font-family="Helvetica, Arial, sans-serif" font-size="60" font-weight="bold" letter-spacing="-1.5" fill="#F4F4F4">Nous l'intégrons pour vous.</text>
+  <!-- Accroche : constat en gris, réponse en noir -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="-1">
+    <text x="80" y="268" fill="#6A6357">Tout le monde vous parle d'IA.</text>
+    <text x="80" y="344" fill="#1A1814">Personne ne vous dit quoi</text>
+    <text x="80" y="420" fill="#1A1814">en faire lundi matin.</text>
+  </g>
 
   <!-- Pied -->
-  <g font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#8a8a8a">
-    <rect x="80" y="506" width="14" height="14" fill="#EE0000"/>
-    <text x="108" y="519" letter-spacing="3">IA APPLIQUÉE · AUTOHÉBERGÉE · QUÉBEC</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#48433B">
+    <rect x="80" y="514" width="12" height="12" fill="#EE0000"/>
+    <text x="106" y="525">L'IA pour les PME du Québec, une tâche à la fois</text>
   </g>
-  <text x="1120" y="519" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#8a8a8a">jamono.io</text>
+  <text x="1120" y="525" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1A1814">jamono.io</text>
 
   <rect x="0" y="618" width="1200" height="12" fill="#EE0000"/>
 </svg>`;

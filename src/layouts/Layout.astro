@@ -11,8 +11,8 @@ interface Props {
 }
 
 const {
-  title = "Jamono Inc. — IA appliquée, autohébergée.",
-  description = "Jamono déploie des modules d'IA autohébergés et intègre l'IA dans vos outils existants.",
+  title = "Jamono · L'IA pour les PME du Québec, une tâche à la fois",
+  description = "J'aide les PME du Québec à confier à l'IA les tâches qui leur prennent le plus de temps.",
   lang = "fr",
   noindex = false,
 } = Astro.props;
@@ -35,12 +35,9 @@ const jsonLd = {
   areaServed: { "@type": "AdministrativeArea", name: "Québec, Canada" },
   knowsLanguage: ["fr", "en"],
   serviceType: [
-    "Audit et feuille de route IA",
-    "Déploiement d'IA autohébergée",
-    "Assistant documentaire (RAG)",
-    "Automatisation de processus",
-    "Intégration d'API IA",
-    "Formation et infogérance IA",
+    "Formation à l'IA pour les équipes de PME",
+    "Automatisation de tâches administratives avec l'IA",
+    "Suivi et maintenance d'outils d'IA",
   ],
 };
 ---
@@ -70,8 +67,9 @@ const jsonLd = {
     <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0D0D0D" />
+    <meta name="theme-color" content="#F5F1EA" />
     <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-fraunces" preload />
     <!-- Open Graph -->
     <meta property="og:site_name" content="Jamono Inc." />
     <meta property="og:title" content={title} />

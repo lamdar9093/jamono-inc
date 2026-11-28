@@ -5,42 +5,41 @@
    Aucune couleur en dur dans les composants : tout passe par ici.
    ============================================================ */
 @theme {
-  /* Couleurs — thème sombre « technique » */
-  --color-brand: #ee0000; /* aplats : boutons, logo, pastilles */
-  --color-brand-hover: #cc0000;
-  /* Rouge éclairci pour le TEXTE sur fond sombre : #ee0000 sur #0d0d0d
-     ne donne que 4,29:1, sous le seuil AA. Celui-ci monte à 5,4:1. */
-  --color-brand-text: #ff3a2d;
-  --color-ink: #f4f4f4; /* texte principal */
-  --color-body: #a6a6a6;
-  --color-muted: #8a8a8a;
-  --color-surface: #0d0d0d; /* fond de page */
-  --color-surface-alt: #131313; /* sections alternées */
-  --color-panel: #161616; /* surfaces surélevées : cartes, footer */
-  --color-hairline: rgb(255 255 255 / 0.1);
-  --color-hairline-dark: rgb(255 255 255 / 0.1);
+  /* Couleurs : papier chaud, encre presque noire, rouge Jamono en accent.
+     Pensé pour des patrons de PME, pas pour des ingénieurs. */
+  --color-brand: #ee0000; /* logo, pastilles, filets */
+  --color-brand-strong: #d0120a; /* fond des boutons : blanc dessus = 5,6:1 */
+  --color-brand-hover: #ad0e07;
+  /* Rouge assombri pour le TEXTE sur papier : 5,3:1 (AA) */
+  --color-brand-text: #c41a0f;
+  --color-ink: #1a1814; /* texte principal */
+  --color-body: #48433b;
+  --color-muted: #6a6357; /* 5,3:1 sur surface, 4,8:1 sur surface-alt */
+  --color-surface: #f5f1ea; /* fond de page */
+  --color-surface-alt: #ece6da; /* sections alternées */
+  --color-panel: #fffdf8; /* cartes */
+  --color-night: #171512; /* pied de page */
+  --color-hairline: rgb(26 24 20 / 0.13);
 
-  /* Mono système pour les détails techniques — aucun téléchargement */
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
 
-  /* Typographie — Inter auto-hébergé via l'API fonts d'Astro (--font-inter) */
+  /* Typographie : Fraunces (titres) + Inter (texte), auto-hébergées via Astro */
   --font-sans: var(--font-inter, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --font-serif: var(--font-fraunces, "Iowan Old Style", Charter, Georgia, serif);
 
-  /* Échelle éditoriale — l'effet vient de l'écart entre display et courant */
-  --text-display: clamp(2.75rem, 7.5vw, 5.75rem);
-  --text-display--line-height: 1.03;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 800;
+  --text-display: clamp(2.5rem, 5.4vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
 
-  --text-h2: clamp(2rem, 4vw, 3.25rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h2--font-weight: 700;
+  --text-h2: clamp(1.9rem, 3.4vw, 2.85rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 500;
 
   /* Rythme vertical */
-  --spacing-section: 7.5rem;
+  --spacing-section: 7rem;
 
-  /* Mouvement — remplace l'ease-out par défaut de Tailwind */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -64,11 +63,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--color-surface-alt); }
-::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 2px; }
-
-::selection { background: rgb(238 0 0 / 0.35); }
+::selection { background: rgb(238 0 0 / 0.18); }
 
 /* Focus clavier — anneau visible sur tous les interactifs */
 :focus-visible {
@@ -81,20 +76,26 @@ body {
    Composants partagés
    ============================================================ */
 @layer components {
-  /* Étiquette de section : carré rouge + capitales espacées */
+  /* Titres : serif, avec un peu de caractère */
+  .font-display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  /* Petite étiquette : carré rouge + texte. Utilisée avec parcimonie. */
   .kicker {
-    @apply inline-flex items-center gap-2.5 text-xs uppercase tracking-widest font-semibold text-brand-text;
+    @apply inline-flex items-center gap-2.5 text-[13px] font-semibold text-brand-text;
   }
   .kicker::before {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     background: var(--color-brand);
     flex-shrink: 0;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold px-7 py-3.5 rounded;
+    @apply inline-flex items-center justify-center gap-2 text-[15px] font-semibold px-7 py-3.5 rounded-full;
     transition:
       background-color var(--dur) var(--ease-out),
       color var(--dur) var(--ease-out),
@@ -103,15 +104,25 @@ body {
   }
   /* S'utilisent composées dans le markup : class="btn btn-primary" */
   .btn-primary {
-    @apply bg-brand text-white;
+    @apply bg-brand-strong text-white;
   }
   .btn-primary:hover { background-color: var(--color-brand-hover); transform: translateY(-1px); }
   .btn-primary .btn-arrow { transition: transform var(--dur) var(--ease-out); }
   .btn-primary:hover .btn-arrow { transform: translateX(3px); }
   .btn-ghost {
-    @apply border-2 border-ink text-ink;
+    @apply border-[1.5px] border-ink/70 text-ink;
   }
-  .btn-ghost:hover { background-color: var(--color-ink); color: var(--color-surface); }
+  .btn-ghost:hover { background-color: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
+
+  /* Lien souligné en rouge, discret */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(238 0 0 / 0.4);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur) var(--ease-out);
+  }
+  .link:hover { text-decoration-color: var(--color-brand); }
 }
 
 /* ============================================================

@@ -1,200 +1,186 @@
 import type { Translations } from "./fr";
+import { enTypo } from "./typo";
 
-export const en: Translations = {
+export const en: Translations = enTypo({
   meta: {
-    title: "Jamono Inc. — Applied AI, self-hosted.",
+    title: "Jamono · AI for Québec small businesses, one task at a time",
     description:
-      "Jamono deploys self-hosted AI modules and integrates AI into your existing tools — for organizations that cannot hand their data to a third party.",
+      "I help Québec small businesses hand off the tasks that eat most of their time to AI: appointments, emails, quotes, paperwork. A free visit first, then one task at a time, at a fixed price.",
   },
   nav: {
-    services: "Services",
-    approach: "Approach",
-    faq: "FAQ",
-    contact: "Contact",
-    cta: "Book a call",
+    offers: "Where to start",
+    rules: "My rules",
+    about: "About me",
+    faq: "Questions",
+    cta: "Email me",
   },
   hero: {
-    badge: "Applied AI · Québec",
-    hooks: [
-      {
-        setup: "Everyone's talking about AI.",
-        payoff: "We integrate it for you.",
-      },
-      {
-        setup: "AI is on everyone's lips.",
-        payoff: "We bring it to life.",
-      },
-      {
-        setup: "Demos impress.",
-        payoff: "We ship to production. On your servers.",
-      },
-    ],
+    kicker: "AI for Québec small businesses",
+    title_a: "Everyone's telling you about AI.",
+    title_b: "Nobody's telling you what to do with it on Monday morning.",
     subtitle:
-      "Jamono deploys self-hosted AI modules and integrates AI into your existing tools — for organizations that cannot hand their data to a third party.",
-    cta_primary: "Book a call",
-    cta_secondary: "See the services",
-    meta: [
-      "Open models, deployed on your side",
-      "Built with Québec's Law 25 in mind",
-      "Service in French and English",
-    ],
-    status: [
-      { k: "models", v: "open · on-premise" },
-      { k: "data", v: "zero egress" },
-      { k: "service", v: "FR · EN" },
-    ],
-  },
-  sovereignty: {
-    kicker: "Why self-hosted",
-    title: "Other people's clouds are no place for your files.",
-    points: [
-      {
-        icon: "shield",
-        title: "Data sovereignty",
-        description:
-          "Client files, contracts, clinical records: everything is processed on your server. Professional secrecy is upheld by design, not by promise.",
-      },
-      {
-        icon: "meter",
-        title: "Predictable costs",
-        description:
-          "No usage-based billing that explodes with adoption. Your hardware, your models, a cost that stays put when your teams actually use it.",
-      },
-      {
-        icon: "unlock",
-        title: "No lock-in",
-        description:
-          "Open models, open standards. If we part ways tomorrow, everything keeps running — and everything belongs to you.",
-      },
-    ],
-    diagram: {
-      boundary: "Your infrastructure",
-      docs: "Your documents",
-      model: "AI model",
-      server: "Your server",
-      cloud: "Third-party cloud",
-      blocked: "No data leaves",
+      "I'm an AI engineer. I come see how your team actually works, find the task that eats up the most hours, and take it off your hands. One task at a time, at a fixed price.",
+    cta_primary: "Email me",
+    cta_secondary: "See how it works",
+    note: "You'll hear back from me. Not a bot, despite the topic.",
+    notebook: {
+      title: "What I ask on my first visit",
+      questions: [
+        "Walk me through a normal day.",
+        "What do you do ten times a day?",
+        "How many people do that job?",
+        "Can you show me how you book an appointment?",
+        "What bugs you most about the paperwork?",
+      ],
     },
   },
-  services: {
-    kicker: "Services",
-    title: "Six ways to put AI to work. On your premises.",
-    subtitle: "From audit to long-term care. Quoted per project, no jargon.",
-    deliverables_label: "Deliverables",
+  scenes: {
+    title: "Sound familiar?",
     items: [
       {
-        title: "AI audit & roadmap",
-        description:
-          "We map your processes, identify the highest-return use cases, and make the call: self-hosted or cloud, and in what order.",
-        deliverables:
-          "Audit report · 3 prioritized use cases · recommended architecture",
+        label: "Clinic",
+        text: "It's 8:15. The receptionist is on the phone confirming tomorrow's appointments. Three patients are waiting at the desk. Email will have to wait until noon.",
       },
       {
-        title: "Self-hosted AI deployment",
-        description:
-          "A private AI stack on your server or private cloud: open models, hardware sizing, security, backups.",
-        deliverables: "Working LLM stack · documentation · backup plan",
+        label: "Contractor",
+        text: "The day on site is over. Quotes get written at night, at the kitchen table. A quote sent three days late is often a job that goes to someone else.",
       },
       {
-        title: "Document assistant (RAG)",
-        description:
-          "Query your contracts, procedures and case files in plain language. Private index, sourced answers, nothing sent outside.",
-        deliverables: "Assistant connected to your documents · cited answers",
+        label: "Accounting firm",
+        text: "In April, half the office is chasing missing receipts and tax slips photographed at an angle. There's more chasing than accounting.",
+      },
+    ],
+    closing:
+      "None of this calls for a “digital transformation project.” It just takes one specific task off someone's plate. That's where AI is genuinely good today.",
+  },
+  offers: {
+    title: "Where we start",
+    subtitle:
+      "Four steps. You can stop after any of them and still walk away with something useful.",
+    duration_label: "Time",
+    price_label: "Price",
+    items: [
+      {
+        name: "The visit",
+        duration: "45 minutes, at your place",
+        price: "Free",
+        text: "You show me how things really work: the phone, the emails, the Excel files nobody dares touch. I leave with notes. You keep two or three ideas you can apply yourself, even if we never work together.",
       },
       {
-        title: "Process automation",
-        description:
-          "Invoice and form extraction, email triage, meeting summaries, recurring report generation.",
-        deliverables: "Automated workflows · gains measured on your real volumes",
+        name: "The workshop",
+        duration: "Half a day",
+        price: "Fixed price",
+        text: "I train your team on their own emails and documents. No slides about the future of AI. Everyone leaves with ready-made prompts for their role, and knows when not to trust the answer.",
       },
       {
-        title: "AI API integration",
-        description:
-          "When the cloud is acceptable, we connect hosted models to your existing applications — cleanly, with guardrails.",
-        deliverables: "Production integration · cost and usage monitoring",
+        name: "The project",
+        duration: "2 to 4 weeks",
+        price: "Fixed price, quoted after the visit",
+        text: "We pick one task and I automate it end to end: appointment confirmations, answers to the questions that keep coming back, quotes, document sorting. We time it before. We time it after. The numbers decide what happens next.",
       },
       {
-        title: "Training & managed care",
-        description:
-          "Your teams trained on their new tools, your models maintained and kept up to date. For the long run.",
-        deliverables: "Tailored training · maintenance · model updates",
+        name: "Ongoing support",
+        duration: "Monthly",
+        price: "Monthly flat fee",
+        text: "The tools change every three months. I stay responsible for what I set up, I train new staff, and we take on the next task when you're ready.",
       },
     ],
   },
-  approach: {
-    kicker: "Approach",
-    title: "Small in size, precise by method.",
-    steps: [
+  rules: {
+    title: "A few rules I hold myself to",
+    items: [
       {
-        title: "Scoping",
-        description:
-          "A call to understand your business, your constraints, and what AI can — and cannot — do for you.",
+        title: "I look before I suggest anything.",
+        text: "A tool picked before anyone has seen the work ends up as one more subscription nobody uses. First I want to see who does what, and how often.",
       },
       {
-        title: "Audit & proof of concept",
-        description:
-          "We validate the use case on your real data, at small scale, before any major commitment.",
+        title: "One task at a time.",
+        text: "Very few small businesses need an 18-month overhaul. We fix one problem, make sure it holds, then move on to the next.",
       },
       {
-        title: "Deployment",
-        description:
-          "Installation inside your infrastructure, integration with your tools, testing with your teams.",
+        title: "If we don't measure it, it doesn't count.",
+        text: "If nobody knows how long a task took before, nobody will ever know whether it worked. I write down the starting point in the first week.",
       },
       {
-        title: "Handover & support",
-        description:
-          "Documentation, training, then ongoing care that keeps the system current. You own everything.",
+        title: "I know where your data goes.",
+        text: "Patient files, personal information, social insurance numbers: I choose tools with Québec's Law 25 in mind. When it's needed, the AI runs on your own server and nothing leaves. I put all of it in writing.",
+      },
+      {
+        title: "If AI isn't the answer, I'll tell you.",
+        text: "It happens more often than people think. Sometimes a good online form or a well-written auto-reply does the job. It costs less, and I'd rather tell you right away.",
+      },
+      {
+        title: "Everything stays in your name.",
+        text: "Accounts, access, files: it all belongs to you. If we stop working together tomorrow, everything keeps running.",
       },
     ],
+  },
+  about: {
+    title: "Who's behind Jamono",
+    paragraphs: [
+      "Just one person. I'm an AI engineer, and I learned the trade where mistakes are expensive and confidentiality isn't up for debate.",
+      "The idea for Jamono came from talking to business owners around me. They all told me roughly the same thing: “We know AI exists. We just don't know what to do with it.” That, I know how to fix.",
+      "I take on a few clients at a time. When you write, I'm the one who answers, the one who shows up, and the one who does the work.",
+    ],
+    pilot: {
+      label: "Right now",
+      title: "I'm looking for three small businesses for pilot projects.",
+      text: "Reduced price. In return, I ask for the right to share the results, with your real numbers. You review everything before it's published, and you can stay anonymous.",
+      cta: "I'm interested",
+      subject: "Pilot project",
+    },
   },
   faq: {
-    kicker: "FAQ",
-    title: "The questions we get asked.",
+    title: "Questions that keep coming up",
     items: [
       {
-        q: "Do I need to buy a GPU?",
-        a: "Not always. Many use cases run perfectly well on a decent server without a dedicated GPU. When one is needed, we size it precisely — that is exactly what the audit is for.",
+        q: "I already use ChatGPT. Why would I need you?",
+        a: "Good, you're ahead of most. ChatGPT is great at answering the questions you ask it. But it doesn't know where your files are, it doesn't talk to your booking software, and it doesn't know your rules. Connecting the tool to the way you actually work is my job.",
       },
       {
-        q: "Is it as good as ChatGPT?",
-        a: "For general-purpose use, the big commercial models keep the edge. For your specific tasks — your documents, your processes, your vocabulary — a well-configured open model does the job, and your data stays home.",
+        q: "How much does it cost?",
+        a: "The visit is free. The workshop and projects have a fixed price, agreed before we start, so no hourly rate that creeps up along the way. For a project, I give you the number after the visit, once I've seen what needs doing.",
       },
       {
-        q: "I don't have a server. Is that a blocker?",
-        a: "No. We can install a server on your premises, or deploy on a Canadian private cloud. \"Self-hosted\" means under your control — not necessarily in your closet.",
+        q: "Will my data end up in the United States?",
+        a: "That's the first thing I check. For sensitive data, like patient files, we use options hosted in Canada, or the AI runs directly on your server. Before connecting anything, I explain in writing where each piece of data goes. It doesn't replace legal advice, but your Law 25 file will be much easier to put together.",
       },
       {
-        q: "What about Québec's Law 25?",
-        a: "Self-hosting greatly simplifies the question: your personal information is not communicated to an external AI provider. We document the architecture to support your compliance file — without replacing legal advice.",
+        q: "My team isn't very tech-savvy.",
+        a: "Same as most small businesses. If your assistant can send an email, they'll be able to use what I set up. If not, I set it up wrong, and it's on me to fix it.",
       },
       {
-        q: "How long before a first result?",
-        a: "The audit takes a few weeks. A proof of concept on your data usually follows within weeks — we aim for a demonstrable result quickly, not an eighteen-month project.",
+        q: "What if it doesn't work?",
+        a: "We'll know fast, because we start small: one task, a few weeks, a measured before and after. If the gain isn't there, we stop. You won't have signed up for a year.",
+      },
+      {
+        q: "Are you going to replace my staff?",
+        a: "That's not the point. The point is that your receptionist stops spending the morning confirming appointments, and finally has time for the people standing in front of them.",
       },
     ],
   },
   contact: {
-    kicker: "Contact",
-    title: "Let's talk about your use case.",
+    title: "Tell me what's eating your time.",
     subtitle:
-      "A project, a question, a doubt about feasibility — write to us, we reply quickly. Every engagement is quoted per project, with no commitment.",
+      "Two or three lines is plenty. I'll answer myself and, if I think I can help, I'll come by. If it's not a fit, I'll tell you that too.",
+    cta: "Email me",
     email: "info@jamono.io",
-    cta: "Book a call",
-    cards: [
-      { icon: "home", label: "Data stays with you" },
-      { icon: "lang", label: "French & English" },
-      { icon: "open", label: "Open models" },
-      { icon: "hand", label: "Human support" },
-    ],
+    subject: "A task that takes us too long",
+    example_label: "A good first message, for example",
+    example_to: "To",
+    example_subject_label: "Subject",
+    example:
+      "Hi, we're a four-dentist clinic in Laval. Our front desk spends every morning on the phone. Can you do something about it?",
+    example_after: "That's enough to get started.",
   },
   notFound: {
-    title: "Page not found",
-    text: "This page does not exist, or no longer does.",
+    title: "This page doesn't exist.",
+    text: "Or it doesn't anymore. It happens.",
     back: "Back to home",
   },
   footer: {
-    tagline: "Applied AI, self-hosted.",
-    values: ["Simplicity first", "Uncompromising quality", "Client proximity"],
+    tagline: "AI for small businesses, one task at a time.",
+    name_note: "Jamono means “the era” in Wolof.",
     rights: "All rights reserved.",
   },
-};
+});

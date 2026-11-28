@@ -1,0 +1,24 @@
+---
+import type { Translations } from "../i18n/fr";
+interface Props { t: Translations; }
+const { t } = Astro.props;
+---
+
+<section id="scenes" class="bg-surface-alt border-y border-hairline py-section px-6">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="font-display text-h2 text-ink max-w-3xl reveal">{t.scenes.title}</h2>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-12 md:gap-10">
+      {t.scenes.items.map((scene, i) => (
+        <article class="reveal border-t-2 border-ink pt-6" style={`--i:${i}`}>
+          <p class="kicker">{scene.label}</p>
+          <p class="font-display mt-5 text-[21px] leading-[1.45] text-ink">{scene.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-16 max-w-2xl text-[17px] md:text-lg text-body leading-relaxed reveal">
+      {t.scenes.closing}
+    </p>
+  </div>
+</section>

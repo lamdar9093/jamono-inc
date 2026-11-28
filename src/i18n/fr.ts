@@ -1,200 +1,187 @@
-export const fr = {
+import { frTypo } from "./typo";
+
+export const fr = frTypo({
   meta: {
-    title: "Jamono Inc. — IA appliquée, autohébergée.",
+    title: "Jamono · L'IA pour les PME du Québec, une tâche à la fois",
     description:
-      "Jamono déploie des modules d'IA autohébergés et intègre l'IA dans vos outils existants — pour les organisations qui ne peuvent pas confier leurs données à un tiers.",
+      "J'aide les PME du Québec à confier à l'IA les tâches qui leur prennent le plus de temps : rendez-vous, courriels, soumissions, documents. Visite gratuite, puis une tâche à la fois, à prix fixe.",
   },
   nav: {
-    services: "Services",
-    approach: "Approche",
-    faq: "FAQ",
-    contact: "Contact",
-    cta: "Réserver un appel",
+    offers: "Par où commencer",
+    rules: "Mes règles",
+    about: "Qui je suis",
+    faq: "Questions",
+    cta: "Écrivez-moi",
   },
   hero: {
-    badge: "IA appliquée · Québec",
-    hooks: [
-      {
-        setup: "Tout le monde parle d'IA.",
-        payoff: "Nous l'intégrons pour vous.",
-      },
-      {
-        setup: "L'IA est sur toutes les lèvres.",
-        payoff: "Nous vous la faisons vivre.",
-      },
-      {
-        setup: "Les démos impressionnent.",
-        payoff: "Nous, on met en production. Chez vous.",
-      },
-    ],
+    kicker: "IA pour les PME du Québec",
+    title_a: "Tout le monde vous parle d'IA.",
+    title_b: "Personne ne vous dit quoi en faire lundi matin.",
     subtitle:
-      "Jamono déploie des modules d'IA autohébergés et intègre l'IA dans vos outils existants — pour les organisations qui ne peuvent pas confier leurs données à un tiers.",
-    cta_primary: "Réserver un appel",
-    cta_secondary: "Voir les services",
-    meta: [
-      "Modèles ouverts, déployés chez vous",
-      "Pensé pour la Loi 25",
-      "Service en français et en anglais",
-    ],
-    status: [
-      { k: "modèles", v: "ouverts · chez vous" },
-      { k: "données", v: "aucune sortie" },
-      { k: "service", v: "FR · EN" },
-    ],
-  },
-  sovereignty: {
-    kicker: "Pourquoi autohébergé",
-    title: "Le nuage des autres n'est pas un endroit pour vos dossiers.",
-    points: [
-      {
-        icon: "shield",
-        title: "Souveraineté des données",
-        description:
-          "Dossiers clients, contrats, données cliniques : tout est traité sur votre serveur. Le secret professionnel est respecté par conception, pas par promesse.",
-      },
-      {
-        icon: "meter",
-        title: "Coûts prévisibles",
-        description:
-          "Pas de facturation à l'usage qui explose avec l'adoption. Votre matériel, vos modèles, un coût qui ne bouge pas quand vos équipes s'en servent vraiment.",
-      },
-      {
-        icon: "unlock",
-        title: "Aucune dépendance",
-        description:
-          "Modèles ouverts, standards ouverts. Si notre collaboration s'arrête demain, tout continue de fonctionner — et tout vous appartient.",
-      },
-    ],
-    diagram: {
-      boundary: "Votre infrastructure",
-      docs: "Vos documents",
-      model: "Modèle IA",
-      server: "Votre serveur",
-      cloud: "Nuage tiers",
-      blocked: "Aucune donnée ne sort",
+      "Je suis ingénieur en intelligence artificielle. Je viens voir comment votre équipe travaille, je trouve la tâche qui vous prend le plus d'heures, et je vous en débarrasse. Une tâche à la fois, à prix fixe.",
+    cta_primary: "Écrivez-moi",
+    cta_secondary: "Voir comment ça marche",
+    note: "C'est moi qui réponds. Pas un robot, malgré le sujet.",
+    notebook: {
+      title: "Mes questions, la première fois que je passe",
+      questions: [
+        "Racontez-moi une journée normale.",
+        "Qu'est-ce que vous refaites dix fois par jour ?",
+        "Combien de personnes font ce travail-là ?",
+        "Vous pouvez me montrer comment vous prenez un rendez-vous ?",
+        "Qu'est-ce qui vous énerve le plus dans la paperasse ?",
+      ],
     },
   },
-  services: {
-    kicker: "Services",
-    title: "Six façons de mettre l'IA au travail. Chez vous.",
-    subtitle: "De l'audit au maintien en condition. Sur devis, sans jargon.",
-    deliverables_label: "Livrables",
+  scenes: {
+    title: "Ça vous dit quelque chose ?",
     items: [
       {
-        title: "Audit & feuille de route IA",
-        description:
-          "On cartographie vos processus, on identifie les cas d'usage à fort retour, et on tranche : autohébergé ou cloud, et dans quel ordre.",
-        deliverables:
-          "Rapport d'audit · 3 cas d'usage priorisés · architecture recommandée",
+        label: "Clinique",
+        text: "Il est 8 h 15. La réceptionniste est au téléphone pour confirmer les rendez-vous de demain. Trois patients attendent au comptoir. Les courriels, eux, attendront midi.",
       },
       {
-        title: "Déploiement d'IA autohébergée",
-        description:
-          "Une pile IA privée sur votre serveur ou votre cloud privé : modèles ouverts, dimensionnement du matériel, sécurité, sauvegardes.",
-        deliverables: "Pile LLM opérationnelle · documentation · plan de sauvegarde",
+        label: "Entrepreneur",
+        text: "La journée de chantier est finie. Les soumissions, elles, se font le soir, à la table de cuisine. Une soumission envoyée trois jours trop tard, c'est souvent un contrat qui part chez le voisin.",
       },
       {
-        title: "Assistant documentaire (RAG)",
-        description:
-          "Interrogez vos contrats, procédures et dossiers en langage naturel. Index privé, réponses sourcées, rien n'est envoyé à l'extérieur.",
-        deliverables: "Assistant connecté à vos documents · réponses citées",
+        label: "Cabinet comptable",
+        text: "En avril, la moitié du bureau court après des reçus manquants et des relevés 1 pris en photo de travers. On fait plus de relances que de comptabilité.",
+      },
+    ],
+    closing:
+      "Aucune de ces situations ne demande un « projet de transformation numérique ». Il suffit d'enlever une tâche précise des épaules de quelqu'un. C'est là que l'IA est vraiment bonne aujourd'hui.",
+  },
+  offers: {
+    title: "Par où on commence",
+    subtitle:
+      "Quatre étapes. Vous pouvez arrêter après n'importe laquelle, et vous repartez quand même avec quelque chose d'utile.",
+    duration_label: "Durée",
+    price_label: "Prix",
+    items: [
+      {
+        name: "La visite",
+        duration: "45 minutes, chez vous",
+        price: "Gratuit",
+        text: "Vous me montrez comment ça se passe pour vrai : le téléphone, les courriels, les fichiers Excel que personne n'ose toucher. Je repars avec des notes. Vous repartez avec deux ou trois idées à appliquer vous-même, même si on ne travaille jamais ensemble.",
       },
       {
-        title: "Automatisation de processus",
-        description:
-          "Extraction de factures et de formulaires, tri du courriel, comptes rendus de réunions, génération de rapports récurrents.",
-        deliverables: "Flux automatisés · gains mesurés sur vos volumes réels",
+        name: "L'atelier",
+        duration: "Une demi-journée",
+        price: "Prix fixe",
+        text: "Je forme votre équipe sur ses vrais courriels et ses vrais documents. Pas de présentation sur l'avenir de l'IA. Chacun repart avec des demandes toutes prêtes pour son poste, et sait quand ne pas faire confiance à la réponse.",
       },
       {
-        title: "Intégration d'API IA",
-        description:
-          "Quand le cloud est acceptable, on connecte des modèles hébergés à vos applications existantes — proprement, avec des garde-fous.",
-        deliverables: "Intégration en production · suivi des coûts et des usages",
+        name: "Le projet",
+        duration: "2 à 4 semaines",
+        price: "Prix fixe, donné après la visite",
+        text: "On prend une seule tâche et je l'automatise de bout en bout : confirmations de rendez-vous, réponses aux questions qui reviennent, soumissions, tri des documents. On mesure le temps qu'elle prend avant. On le mesure après. Les chiffres décident de la suite.",
       },
       {
-        title: "Formation & infogérance",
-        description:
-          "Vos équipes formées à leurs nouveaux outils, vos modèles maintenus et mis à jour. En français, dans la durée.",
-        deliverables: "Formation sur mesure · maintenance · mises à jour de modèles",
+        name: "Le suivi",
+        duration: "Au mois",
+        price: "Forfait mensuel",
+        text: "Les outils changent tous les trois mois. Je reste responsable de ce que j'ai installé, je forme les nouveaux employés, et on s'attaque à la tâche suivante quand vous êtes prêts.",
       },
     ],
   },
-  approach: {
-    kicker: "Approche",
-    title: "Petit par la taille, précis par méthode.",
-    steps: [
+  rules: {
+    title: "Quelques règles que je m'impose",
+    items: [
       {
-        title: "Cadrage",
-        description:
-          "Un appel pour comprendre votre métier, vos contraintes et ce que l'IA peut — et ne peut pas — vous apporter.",
+        title: "Je regarde avant de proposer.",
+        text: "Un outil choisi avant d'avoir vu le travail finit en abonnement de plus que personne n'utilise. Je veux d'abord voir qui fait quoi, et combien de fois.",
       },
       {
-        title: "Audit & preuve de concept",
-        description:
-          "On valide le cas d'usage sur vos données réelles, à petite échelle, avant tout engagement important.",
+        title: "Une tâche à la fois.",
+        text: "Très peu de PME ont besoin d'un grand chantier de dix-huit mois. On règle un problème, on vérifie que ça tient, puis on passe au suivant.",
       },
       {
-        title: "Déploiement",
-        description:
-          "Installation dans votre infrastructure, intégration à vos outils, tests avec vos équipes.",
+        title: "Ce qu'on ne mesure pas ne compte pas.",
+        text: "Si personne ne sait combien de temps une tâche prenait avant, personne ne saura si ça a marché. Je note le point de départ dès la première semaine.",
       },
       {
-        title: "Transfert & accompagnement",
-        description:
-          "Documentation, formation, puis un suivi qui garde le système à jour. Vous restez propriétaire de tout.",
+        title: "Je sais où vont vos données.",
+        text: "Dossiers de patients, renseignements personnels, numéros d'assurance sociale : je choisis les outils en fonction de la Loi 25. Quand c'est nécessaire, l'IA tourne sur votre propre serveur et rien ne sort. Je vous mets tout ça par écrit.",
+      },
+      {
+        title: "Si l'IA n'est pas la réponse, je vous le dis.",
+        text: "Ça arrive plus souvent qu'on le pense. Parfois, un bon formulaire en ligne ou une réponse automatique bien écrite règle le problème. Ça coûte moins cher, et je préfère vous le dire tout de suite.",
+      },
+      {
+        title: "Tout reste à votre nom.",
+        text: "Les comptes, les accès, les fichiers : tout vous appartient. Si on arrête de travailler ensemble demain, tout continue de fonctionner.",
       },
     ],
+  },
+  about: {
+    title: "Qui est derrière Jamono",
+    paragraphs: [
+      "Une seule personne. Je suis ingénieur en intelligence artificielle, et j'ai appris le métier là où une erreur coûte cher et où la confidentialité ne se discute pas.",
+      "L'idée de Jamono est venue en parlant à des commerçants autour de moi. Ils m'ont tous dit à peu près la même chose : « L'IA, on sait que ça existe. On ne sait juste pas quoi faire avec. » Ça, je sais le régler.",
+      "Je prends peu de clients à la fois. Quand vous m'écrivez, c'est moi qui réponds, c'est moi qui viens, et c'est moi qui fais le travail.",
+    ],
+    pilot: {
+      label: "En ce moment",
+      title: "Je cherche trois PME pour des projets pilotes.",
+      text: "Prix réduit. En échange, je vous demande le droit de raconter le résultat, avec vos vrais chiffres. Vous relisez tout avant publication, et vous pouvez rester anonyme.",
+      cta: "Ça m'intéresse",
+      subject: "Projet pilote",
+    },
   },
   faq: {
-    kicker: "FAQ",
-    title: "Les questions qu'on nous pose.",
+    title: "Les questions qui reviennent",
     items: [
       {
-        q: "Faut-il acheter un GPU ?",
-        a: "Pas toujours. Beaucoup de cas d'usage tournent très bien sur un serveur correct sans GPU dédié. Quand il en faut un, on dimensionne au plus juste — c'est précisément l'objet de l'audit.",
+        q: "J'utilise déjà ChatGPT. Pourquoi j'aurais besoin de vous ?",
+        a: "Tant mieux, vous avez une longueur d'avance. ChatGPT répond très bien aux questions qu'on lui pose. Par contre, il ne sait pas où sont vos dossiers, il ne parle pas à votre logiciel de rendez-vous et il ne connaît pas vos règles. Brancher l'outil sur votre façon de travailler, c'est mon travail.",
       },
       {
-        q: "Est-ce aussi performant que ChatGPT ?",
-        a: "Pour un usage généraliste, les grands modèles commerciaux gardent l'avantage. Pour vos tâches précises — vos documents, vos processus, votre vocabulaire — un modèle ouvert bien configuré fait le travail, et vos données restent chez vous.",
+        q: "Combien ça coûte ?",
+        a: "La visite est gratuite. L'atelier et les projets sont à prix fixe, annoncé avant de commencer, donc pas de taux horaire qui gonfle en cours de route. Pour un projet, je vous donne le montant après la visite, une fois que j'ai vu ce qu'il y a à faire.",
       },
       {
-        q: "Je n'ai pas de serveur. C'est bloquant ?",
-        a: "Non. On peut installer un serveur dans vos locaux, ou déployer sur un cloud privé canadien. « Autohébergé » veut dire sous votre contrôle — pas forcément dans votre placard.",
+        q: "Mes données vont-elles se retrouver aux États-Unis ?",
+        a: "C'est la première chose que je vérifie. Pour des données sensibles, comme des dossiers de patients, on prend des options hébergées au Canada, ou l'IA tourne directement sur votre serveur. Avant de brancher quoi que ce soit, je vous explique par écrit où va chaque donnée. Ça ne remplace pas un avis juridique, mais votre dossier Loi 25 sera beaucoup plus simple à monter.",
       },
       {
-        q: "Et la Loi 25 dans tout ça ?",
-        a: "L'autohébergement simplifie considérablement la question : vos renseignements personnels ne sont pas communiqués à un fournisseur d'IA externe. On documente l'architecture pour appuyer votre dossier de conformité — sans se substituer à un avis juridique.",
+        q: "Mon équipe n'est pas très techno.",
+        a: "Comme dans la plupart des PME. Si votre adjointe sait envoyer un courriel, elle saura se servir de ce que j'installe. Sinon, c'est que je l'ai mal installé, et c'est à moi de corriger.",
       },
       {
-        q: "Combien de temps avant un premier résultat ?",
-        a: "L'audit prend quelques semaines. Une preuve de concept sur vos données arrive généralement dans les semaines qui suivent — on vise un résultat démontrable rapidement, pas un chantier de dix-huit mois.",
+        q: "Et si ça ne marche pas ?",
+        a: "On le saura vite, parce qu'on commence petit : une tâche, quelques semaines, un avant et un après mesurés. Si le gain n'est pas là, on arrête. Vous n'aurez pas signé pour un an.",
+      },
+      {
+        q: "Vous allez remplacer mes employés ?",
+        a: "Ce n'est pas le but. Le but, c'est que votre réceptionniste arrête de passer sa matinée à confirmer des rendez-vous, et qu'elle ait enfin le temps de s'occuper des gens devant elle.",
       },
     ],
   },
   contact: {
-    kicker: "Contact",
-    title: "Parlons de votre cas d'usage.",
+    title: "Racontez-moi ce qui vous fait perdre du temps.",
     subtitle:
-      "Un projet, une question, un doute sur la faisabilité — écrivez-nous, on vous répond rapidement. Tout mandat est chiffré sur devis, sans engagement.",
+      "Deux ou trois lignes suffisent. Je vous réponds moi-même et, si je pense pouvoir aider, je passe vous voir. Si ce n'est pas pour moi, je vous le dirai aussi.",
+    cta: "Écrivez-moi",
     email: "info@jamono.io",
-    cta: "Réserver un appel",
-    cards: [
-      { icon: "home", label: "Données chez vous" },
-      { icon: "lang", label: "Français & anglais" },
-      { icon: "open", label: "Modèles ouverts" },
-      { icon: "hand", label: "Accompagnement humain" },
-    ],
+    subject: "Une tâche qui nous prend trop de temps",
+    example_label: "Un bon premier message, par exemple",
+    example_to: "À",
+    example_subject_label: "Objet",
+    example:
+      "Bonjour, on est une clinique de quatre dentistes à Laval. Notre réception passe ses matinées au téléphone. Est-ce que vous pouvez faire quelque chose ?",
+    example_after: "C'est assez pour commencer.",
   },
   notFound: {
-    title: "Page introuvable",
-    text: "Cette page n'existe pas ou n'existe plus.",
+    title: "Cette page n'existe pas.",
+    text: "Ou elle n'existe plus. Ça arrive.",
     back: "Retour à l'accueil",
   },
   footer: {
-    tagline: "IA appliquée, autohébergée.",
-    values: ["Simplicité d'abord", "Qualité sans compromis", "Proximité client"],
+    tagline: "L'IA pour les PME, une tâche à la fois.",
+    name_note: "Jamono, en wolof, veut dire « l'époque ».",
     rights: "Tous droits réservés.",
   },
-};
+});
 
 export type Translations = typeof fr;
